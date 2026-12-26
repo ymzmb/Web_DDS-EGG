@@ -217,3 +217,13 @@ a.menu-card:hover, summary.menu-card:hover {
     transition: background-color .2s ease;
   }
 }
+
+.video-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border: 0;
+  border-radius: 16px;
+  background: #000;
+}
