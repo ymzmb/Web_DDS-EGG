@@ -81,7 +81,8 @@ body {
   gap: 14px;
 }
 
-.menu-list > * {
+.menu-list > *,
+.article-tree .menu-card {
   background: #1b1c21;
   border: 1px solid #35363e;
   border-radius: 18px;
@@ -147,43 +148,58 @@ details[open] > summary::after {
 
 .article-tree li {
   position: relative;
-  padding-left: 46px;
-  line-height: 46px;
+  padding-left: 26px;
+}
+
+.article-tree li + li {
+  margin-top: 8px;
 }
 
 .article-tree li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: -23px;
-  height: 46px;
-  width: 22px;
+  top: -8px;
+  bottom: 50%;
+  width: 18px;
   border: solid #43645a;
   border-width: 0 0 1px 1px;
-  border-bottom-left-radius: 10px;
+  border-bottom-left-radius: 9px;
 }
 
-.article-tree li:first-child::before {
-  top: -10px;
-  height: 33px;
+.article-tree li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 30%;
+  bottom: 0;
+  border-left: 1px solid #43645a;
 }
 
-.article-tree a {
-  display: flex;
-  justify-content: space-between;
-  margin-left: -16px;
-  padding: 0 16px;
-  color: var(--accent);
-  text-decoration: none;
-  background: #80e1be0d;
-  border-radius: 11px;
+.article-tree .menu-card {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 15px;
 }
 
 .article-tree a::after {
-  content: "→";
+  width: 6px;
+  height: 6px;
 }
 
-.menu-card:hover, .article-tree a:hover {
+.article-tree span.menu-card {
+  color: inherit;
+  cursor: default;
+  font-weight: normal;
+}
+
+.article-tree span.menu-card::after {
+  content: none;
+}
+
+a.menu-card:hover, summary.menu-card:hover {
   background-color: #ffffff0e;
 }
 
@@ -197,7 +213,7 @@ details[open] > summary::after {
     transition: transform .2s ease;
   }
 
-  .menu-card, .article-tree a {
+  .menu-card {
     transition: background-color .2s ease;
   }
 }
