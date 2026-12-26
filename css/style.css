@@ -160,7 +160,7 @@ details[open] > summary::after {
   position: absolute;
   left: 0;
   top: -8px;
-  bottom: 50%;
+  bottom: calc(50% - 0.5px);
   width: 18px;
   border: solid #43645a;
   border-width: 0 0 1px 1px;
@@ -171,7 +171,7 @@ details[open] > summary::after {
   content: "";
   position: absolute;
   left: 0;
-  top: 30%;
+  top: 0;
   bottom: 0;
   border-left: 1px solid #43645a;
 }
