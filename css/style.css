@@ -227,3 +227,49 @@ a.menu-card:hover, summary.menu-card:hover {
   border-radius: 16px;
   background: #000;
 }
+
+.capture-notes {
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+
+.capture-notes h4 {
+  color: #80e1be;
+  margin: 1.5rem 0 .5rem;
+}
+
+.capture-notes p,
+.capture-notes dl {
+  margin: 0 0 1.25rem;
+}
+
+.capture-notes dl {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: .25rem .75rem;
+  background: #1b1c21;
+  border: 1px solid #35363e;
+  border-radius: 14px;
+  padding: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.capture-notes dt {
+  color: #acbaff;
+}
+
+.capture-notes dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 26rem) {
+  .capture-notes dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .capture-notes dd + dt {
+    margin-top: .6rem;
+  }
+}
